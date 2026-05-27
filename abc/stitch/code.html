@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Bhavin Technolabs | Empowering Your Digital Future</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 30s linear infinite;
+        }
+
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+
+            from,
+            to {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .particle-bg {
+            background-image: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+    </style>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary-fixed": "#091b38",
+                        "inverse-primary": "#b6c7ec",
+                        "on-secondary": "#ffffff",
+                        "background": "#f6f9fe",
+                        "outline-variant": "#c5c6ce",
+                        "primary-fixed-dim": "#b6c7ec",
+                        "on-secondary-container": "#003670",
+                        "tertiary-fixed": "#ffdbce",
+                        "primary-fixed": "#d7e2ff",
+                        "inverse-surface": "#2d3135",
+                        "surface-container-highest": "#dfe3e8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#181c20",
+                        "on-tertiary-fixed-variant": "#802a00",
+                        "surface-tint": "#4f5e7f",
+                        "surface-container": "#ebeef3",
+                        "on-background": "#181c20",
+                        "secondary-fixed-dim": "#a9c7ff",
+                        "surface-variant": "#dfe3e8",
+                        "inverse-on-surface": "#eef1f6",
+                        "tertiary": "#0d0100",
+                        "on-secondary-fixed-variant": "#00468c",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed": "#001b3d",
+                        "on-tertiary-container": "#e45817",
+                        "surface-bright": "#f6f9fe",
+                        "surface-dim": "#d7dadf",
+                        "secondary-fixed": "#d6e3ff",
+                        "primary-container": "#0b1d3a",
+                        "secondary-container": "#64a1ff",
+                        "secondary": "#005db7",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e5e8ed",
+                        "on-surface-variant": "#44474d",
+                        "on-tertiary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed": "#380d00",
+                        "tertiary-fixed-dim": "#ffb59a",
+                        "on-primary-container": "#7585a8",
+                        "primary": "#00030f",
+                        "surface": "#f6f9fe",
+                        "on-primary-fixed-variant": "#374766",
+                        "outline": "#75777e",
+                        "surface-container-low": "#f1f4f9",
+                        "tertiary-container": "#3b0f00",
+                        "error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "container-max": "1280px",
+                        "stack-md": "24px",
+                        "base": "8px",
+                        "stack-sm": "12px",
+                        "stack-lg": "48px",
+                        "section-padding": "100px"
+                    },
+                    "fontFamily": {
+                        "hero-h1-mobile": ["Plus Jakarta Sans"],
+                        "label-caps": ["Inter"],
+                        "button-text": ["Inter"],
+                        "section-h2-mobile": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "section-h2": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "hero-h1": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "hero-h1-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "700" }],
+                        "label-caps": ["13px", { "lineHeight": "1.0", "letterSpacing": "0.15em", "fontWeight": "700" }],
+                        "button-text": ["15px", { "lineHeight": "1.0", "fontWeight": "600" }],
+                        "section-h2-mobile": ["28px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "section-h2": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "hero-h1": ["58px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+
+<body class="bg-background text-on-surface font-body-md overflow-x-hidden">
+    <!-- TopNavBar -->
+    <header class="bg-primary/90 backdrop-blur-md shadow-md docked full-width top-0 sticky z-50">
+        <div class="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
+            <div class="font-hero-h1-mobile text-headline-md font-bold text-on-primary">Bhavin Technolabs</div>
+            <nav class="hidden md:flex gap-gutter items-center">
+                <a class="font-button-text text-button-text text-secondary-container border-b-2 border-secondary-container pb-1"
+                    href="#">Home</a>
+                <a class="font-button-text text-button-text text-on-primary hover:text-secondary-container transition-colors"
+                    href="#">Services</a>
+                <a class="font-button-text text-button-text text-on-primary hover:text-secondary-container transition-colors"
+                    href="#">Portfolio</a>
+                <a class="font-button-text text-button-text text-on-primary hover:text-secondary-container transition-colors"
+                    href="#">About Us</a>
+                <a class="font-button-text text-button-text text-on-primary hover:text-secondary-container transition-colors"
+                    href="#">Insights</a>
+            </nav>
+            <button
+                class="bg-secondary text-on-primary px-6 py-3 rounded-lg font-button-text text-button-text scale-95 active:scale-90 duration-200 hover:bg-on-tertiary-container transition-all">
+                Get A Quote Now
+            </button>
+        </div>
+    </header>
+    <main>
+        <!-- Hero Section -->
+        <section
+            class="relative min-h-[921px] flex items-center bg-gradient-to-br from-[#1565C0] to-[#0B1D3A] overflow-hidden">
+            <div class="absolute inset-0 particle-bg opacity-30"></div>
+            <div
+                class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center relative z-10">
+                <div class="text-on-primary space-y-stack-md">
+                    <h1 class="font-hero-h1 text-hero-h1 max-md:font-hero-h1-mobile max-md:text-hero-h1-mobile">
+                        Empowering Your <br /> <span class="text-secondary-container">Digital Future</span>
+                    </h1>
+                    <div class="font-headline-md text-headline-md h-12">
+                        <span>Expertise in </span>
+                        <span class="text-on-tertiary-container typing-cursor" id="typing-text"></span>
+                    </div>
+                    <p class="text-body-lg font-body-lg text-on-primary/80 max-w-xl">
+                        We transform complex business challenges into seamless digital experiences through cutting-edge
+                        technology and innovative software solutions.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-4">
+                        <button
+                            class="bg-[#e45817] text-white px-8 py-4 rounded-lg font-button-text text-button-text hover:brightness-110 transition-all shadow-lg">
+                            Get A Quote
+                        </button>
+                        <button
+                            class="border-2 border-white text-white px-8 py-4 rounded-lg font-button-text text-button-text hover:bg-white hover:text-primary transition-all">
+                            Explore More
+                        </button>
+                    </div>
+                </div>
+                <div class="relative max-md:hidden">
+                    <div class="relative z-10 animate-bounce transition-all duration-[3000ms] ease-in-out"
+                        style="animation-duration: 4s;">
+                        <img alt="Software Dashboard Mockup"
+                            class="w-full h-auto drop-shadow-2xl rounded-2xl border border-white/10"
+                            data-alt="A futuristic 3D floating digital device mockup showing a sophisticated software dashboard with real-time analytics graphs. The device is surrounded by glowing holographic UI elements in royal blue and bright orange. The lighting is dramatic, high-contrast, against a dark navy architectural background. The overall style is modern corporate with a focus on high-technology mastery."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjWsPl3WhhwDil5Xivs8-lZQwIErby1aBDw43XztzLkThPUFfEelU0EUdKNrZYSpaCKh5r3ZeqME3dVmpzuNW9YpId1dSSLV5k1rHrKMnuHL7VKIDZlGzzrW479icwyUPSbfjG16arOArWorovtDtQHS_rNx-WvVJuHHfZoXviFx0rXMJJAGOgFeWUAFPUbiFBsTSgFkcIvsUPkQij3hmh6gTMO_FQVggdr9Z7WFOCprCqulRFMjWsX9XsO20e1H1Wrc8fJEN-XHzj" />
+                    </div>
+                    <!-- Decorative blobs -->
+                    <div class="absolute -top-10 -right-10 w-64 h-64 bg-secondary/20 blur-3xl rounded-full"></div>
+                    <div
+                        class="absolute -bottom-10 -left-10 w-64 h-64 bg-on-tertiary-container/10 blur-3xl rounded-full">
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Stats Bar -->
+        <section
+            class="bg-surface-container-lowest py-12 relative z-20 -mt-10 mx-margin-desktop rounded-xl shadow-xl border border-outline-variant/30">
+            <div class="max-w-container-max mx-auto px-gutter grid grid-cols-2 md:grid-cols-4 gap-gutter text-center">
+                <div class="space-y-1">
+                    <div class="font-hero-h1-mobile text-secondary text-4xl font-bold">50+</div>
+                    <div class="font-label-caps text-label-caps text-on-surface-variant">Projects Done</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-hero-h1-mobile text-secondary text-4xl font-bold">30+</div>
+                    <div class="font-label-caps text-label-caps text-on-surface-variant">Happy Clients</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-hero-h1-mobile text-secondary text-4xl font-bold">5+</div>
+                    <div class="font-label-caps text-label-caps text-on-surface-variant">Years Exp.</div>
+                </div>
+                <div class="space-y-1">
+                    <div class="font-hero-h1-mobile text-secondary text-4xl font-bold">10+</div>
+                    <div class="font-label-caps text-label-caps text-on-surface-variant">Team Experts</div>
+                </div>
+            </div>
+        </section>
+        <!-- Services Section -->
+        <section class="bg-[#F4F7FC] py-section-padding">
+            <div class="max-w-container-max mx-auto px-margin-desktop">
+                <div class="text-center mb-stack-lg space-y-4">
+                    <span
+                        class="font-label-caps text-label-caps text-on-tertiary-container bg-tertiary-fixed px-4 py-2 rounded-full">Our
+                        Expertise</span>
+                    <h2
+                        class="font-section-h2 text-section-h2 max-md:font-section-h2-mobile max-md:text-section-h2-mobile text-primary-container">
+                        Tailored Digital Solutions</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <!-- Web Dev -->
+                    <div
+                        class="group bg-white p-10 rounded-xl border border-outline-variant/50 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
+                        <div
+                            class="w-16 h-16 bg-secondary-container/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-on-tertiary-container transition-colors">
+                            <span
+                                class="material-symbols-outlined text-secondary text-4xl group-hover:text-white">language</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md mb-4 text-primary-container">Web Development</h3>
+                        <p class="text-on-surface-variant mb-6">Responsive, high-performance websites built with the
+                            latest frameworks to drive engagement and results.</p>
+                        <div class="h-1 w-0 bg-on-tertiary-container group-hover:w-full transition-all duration-500">
+                        </div>
+                    </div>
+                    <!-- App Dev -->
+                    <div
+                        class="group bg-white p-10 rounded-xl border border-outline-variant/50 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
+                        <div
+                            class="w-16 h-16 bg-secondary-container/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-on-tertiary-container transition-colors">
+                            <span
+                                class="material-symbols-outlined text-secondary text-4xl group-hover:text-white">smartphone</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md mb-4 text-primary-container">App Development</h3>
+                        <p class="text-on-surface-variant mb-6">Native and cross-platform mobile applications designed
+                            for seamless user experiences on iOS and Android.</p>
+                        <div class="h-1 w-0 bg-on-tertiary-container group-hover:w-full transition-all duration-500">
+                        </div>
+                    </div>
+                    <!-- Software Dev -->
+                    <div
+                        class="group bg-white p-10 rounded-xl border border-outline-variant/50 hover:-translate-y-2 hover:shadow-2xl transition-all duration-300">
+                        <div
+                            class="w-16 h-16 bg-secondary-container/10 rounded-lg flex items-center justify-center mb-6 group-hover:bg-on-tertiary-container transition-colors">
+                            <span
+                                class="material-symbols-outlined text-secondary text-4xl group-hover:text-white">settings_suggest</span>
+                        </div>
+                        <h3 class="font-headline-md text-headline-md mb-4 text-primary-container">Software Development
+                        </h3>
+                        <p class="text-on-surface-variant mb-6">Custom enterprise software solutions that automate
+                            workflows and scale with your growing business needs.</p>
+                        <div class="h-1 w-0 bg-on-tertiary-container group-hover:w-full transition-all duration-500">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About Teaser -->
+        <section class="bg-white py-section-padding">
+            <div
+                class="max-w-container-max mx-auto px-margin-desktop grid grid-cols-1 lg:grid-cols-2 gap-stack-lg items-center">
+                <div class="space-y-stack-md">
+                    <span class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Who We
+                        Are</span>
+                    <h2
+                        class="font-section-h2 text-section-h2 max-md:font-section-h2-mobile max-md:text-section-h2-mobile text-primary-container">
+                        Pioneering Progress Through Code</h2>
+                    <p class="text-body-lg text-on-surface-variant">
+                        Bhavin Technolabs is more than just a software house. We are a team of passionate engineers and
+                        designers committed to pushing the boundaries of what's possible in the digital realm.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3">
+                            <span
+                                class="material-symbols-outlined text-on-tertiary-container font-bold">check_circle</span>
+                            <span class="font-button-text">Agile Development Methodology</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span
+                                class="material-symbols-outlined text-on-tertiary-container font-bold">check_circle</span>
+                            <span class="font-button-text">Cloud-Native Architecture Experts</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <span
+                                class="material-symbols-outlined text-on-tertiary-container font-bold">check_circle</span>
+                            <span class="font-button-text">User-Centric Design Philosophy</span>
+                        </li>
+                    </ul>
+                    <button
+                        class="bg-primary text-on-primary px-8 py-4 rounded-lg font-button-text text-button-text hover:bg-secondary transition-all">
+                        Learn More About Us
+                    </button>
+                </div>
+                <div class="relative">
+                    <img alt="About Bhavin Technolabs" class="w-full h-auto rounded-2xl shadow-2xl"
+                        data-alt="A professional, clean illustration of a diverse tech team collaborating around a large digital interactive whiteboard. They are discussing software architecture diagrams. The room is a high-end corporate office with large glass windows and minimalist furniture. The color scheme is predominantly whites, light grays, and corporate blues with orange accents on the digital screen. Soft morning light fills the space."
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxtJpAAgwfNwOCCBIaNU3mlFoUNZ9q-NAkhcZkWu9H0ntwtuB0EM0HWiEB_V0_6qlBVKZtWbrazgh4yNP42D0okn6wWHvXXIIcIazZqqZ4qD1ZLWJ12araTXAbawMCaRT8p0VXTeiJLmPs92CP-D52z0_qVOLLlcQassT_157EFn8JgF4aW2LQvFl6jrVfsBumnIfFypp_t9qqR1ZTgAo5L5ODQ_A5w3TxAkiXyWlM544BQBTFR-FjoHVB_nMDYIZXlYYibDGrui8j" />
+                    <div class="absolute -bottom-6 -left-6 bg-secondary p-6 rounded-xl shadow-xl text-white">
+                        <div class="text-3xl font-bold">100%</div>
+                        <div class="text-xs uppercase tracking-widest opacity-80">Commitment</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Tech Stack Marquee -->
+        <section class="bg-primary py-16 overflow-hidden">
+            <div class="max-w-container-max mx-auto px-margin-desktop mb-10">
+                <h3 class="text-center font-label-caps text-label-caps text-on-primary/60">Our Technology Stack</h3>
+            </div>
+            <div class="relative flex overflow-hidden">
+                <div class="animate-marquee flex items-center gap-20 py-4">
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="React" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIwOwN5n2NHQWJ5y7dLkmMY2WC3ucCtARqP2_SJRZnoSaf6R2LpUAza-bvPeIVaK-XHyl20iCs1WD1C6L-16eNiMQ08CBFZLl_TvklboQvoYcg7kGDF5ROP-xc6OkVm4pm-Pi6pcz5xHSfdMmFfygcAfdUq0G5olNhZ70Q3MTzA3T1m1gSnvH1NIWuMN_7sKcdNc5CnIXd1SfK7Ghc-Wa-_uw_i_LXz7USIEwsWlozn0b2JzJYUv0weHiY-tSfFG8P2Iy8j8dMBoFj" />
+                        React.js
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Next" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMkrk8VzwKDc7Ng6Kd68QInXr8iJS523EtGi3KL9AyIoczUSeRO3PzpZG3Srvwv_hrl-TnmiUrXAiw1wJB9t-XdxgZEcB1bzdFnerEzn7Oq1vu0TRlXE3y48GX8pOirAWWCvfQ0eoWLsZcyfrsah8_4QWoQX5kvxtlrLNxrRrTQRe0wCE1YlG4QQ2Yjx5UZrbJwEBkBiaSAu2xaHOhVoD1V1hdh2U9WSKmC3uI7Uqf-sMEXezxMct5YQqaJezA4GlZ0HlVAzZXU7v9" />
+                        Next.js
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Node" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDz1oSdf_MBOZNDFwRXLE_Pjoe35Z4h816jvCPkYyH3Du9rb2jetb3HfI5yFgIBpDxekV3YrELqt6sBzlg14T_arZWOAUVvBK_VoNDPP8hDvGvtlGSkxya9KSJTQXym6ZLhHgW7WLimqjxi8nIOqiOKxZqDmjGWJTBR9Gnc0gxoowKmiMXsfj3Gllu8qSYw93CkwPbXmZO-uvJFqEt8a7zCfs6ua-qV7_RoHbm7wwsnaUrRpoApBj8UORSjBJv7lnedFb7mx8oCjkKb" />
+                        Node.js
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Python" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOBdDGb2UbUf-76JZ2LfbBJmrcdMLdRy05SuNsg7bRC520vkKKG34M7BuIV-Wj4bvOoGyQwEQLqoVmwHDidWlIMA8sXLiHKwKDYPGIjpe-wfz-2hULh_UxnmTnqFCvvz4B6Va1BJc5_doQxFLOj6-Jg3jtbn-7lroDViIm8VBYolxVmJqZemJUWqRELl8h92zAFQCWY4gxZUu1i1iEVHU5dnfDBV4l8CueY_YFGg-dM3iVIJk5lRNNMuS057WquVFd0s3n-1N-Wnyl" />
+                        Python
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="AWS" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJbzzVeWQnmpto9CKy8ViYiYlz_e1_VxYn3FrIkkr20IbZjqI9fvvuJNZ2sN4m9OE8FluTA2rMPBJDeEPU1XhtNZQP1OAOJlaEcYs7FN7BMAKsIpChp6VUivKAzFI83qfrUdRoRNWHSIxeGYL0aY205uqTorX49E9IxS5aeu49qW2Deeg5nLFg2RarslL4ouiJpzexKsAp2yK9eUUtonJ8yZPHOPExGKU1O_RGQllZJrhBtZuzOzjvgaxlN1z9GYP9idH1U4WmuI4Z" />
+                        AWS
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Flutter" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAblRi0gd0btZmbyIErHy9ypLctydlv6z55U4VnrG359vghPDCgbHY75TeJiFF0idjq_7LrkVOft4PviopmAxBUO38pWDy55NNPcV7KD6smu0ypvm_L4w1mzmptUQkdLzv8m31B4WrDs4JNgyvD7HnNS26tXsiBf1MUulA5FK8R8S5NvVnmq0y5aTmSOd2JK_Jt0ffbSYByBXZ3gxibmhsm_jlCcO37CJcKJQZYf_XdxaxI2G9zJyNpMD__j86j9Oy5iV0PMQ2Pe0_q" />
+                        Flutter
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Postgre" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOb_3fBswCdZGmU61_dTromN4FlH2-3nwPjtkGFtu_vjR6IAdbxMI6IAJfh93ZseQgxv0p5lGPHCv0w9FSq9h2BQj56AjHBGEM5J0qN4o7UH9CRHHzcx_A-V8FA13jgi6ttpKLN_tAByl4BoIpSVZRL6vmeYld_xU5KZRATzY503b5KrfJUhArOUlAritrmgQO2qji_R0ZuSsCczfuHRq2Bb6k1OnZwqIbYz9i1JI5EP2a8Hl2_gkxV12SHSJUmjnEM5ltzq0Dp_WO" />
+                        PostgreSQL
+                    </div>
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div aria-hidden="true" class="animate-marquee flex items-center gap-20 py-4">
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="React" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZPBr98fcKt7boCS1acIMLRhmmJrgFum_vLD7e-W-ij4cZKN-ZZPj3lAEMvTlx5Ps_PPL9Uhyf-Z9imvOfKQagoSGsqomK1ZIiMlnU466Nz5Mbw7Nn6bmPi5H2thwcCUjQZq8S8KuO6AMwN3OpXdODrgoc_RdRb4UpqZwmM8zC8EW63iKqtyd3i7jYkQTFZ3JFg7V1drLYFIOXvkF7tUdk_-dXKxn2Tt23dP4NGYc05PrkD_y8cv6d5Tr8S-t-QHvDflP_ESZzvmf6" />
+                        React.js
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Next" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZ1CAIoRzjTYMO-NjVCtOH3SDyZ9MSJkF7pjj8YqnlWT9FRSB7TMnwIex46oGgiCAKmAK6YB48MXcrlq0Hig6m6gas7E4VFCVkCt4hYRbAfxtfS2eHg-YljfHPGzQM589r7IkmtbyfZsfT3aBcMDWN4B-0nPeLgRE-GFbe1hhY31XzJgzR--ROah7WFnha5tRWIGoydAarJw7druoAT_1wibWfFvmbXLzhCaczXU7ltLxrMCQABvK0UkpfGf4zQRuvhK-WLXkseLeq" />
+                        Next.js
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Node" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-BqbXwwdkg3yiQcxjpwjZM7BlZVp3kgMQ2rvB82f0PL_CQQyqK8mouzCKdR-Qi_tPVvi7CwEzq2tsCgx04xZl-KwKTY0fWjSrz6oc-8cYtuERENjDFG-UEmFJMP42y6_Nplqoq1TYCwUBnIshj7KA8V20omBVU8aUrTjeOwwiDch97ijDqvmZceSBcreW1Y8ylqSV5bUCUrjh76pY9dZWkxugcCDtQWQSTkS-Q9kvbSl6OTIR3kUgGUdgvc2XpT11DRRZ4BGMd9B3" />
+                        Node.js
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Python" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz_kbo4a_t-8ek3ys0TaxpUfqyOBG7Xy1RA0JspNk-oP58Tix_S7zYQ34MZhXqjqy1j6xyFjQ3_3WS5vOhLTfKnKSF4n88PkVBcl2YOyAhzrS3lWsD3o8esmaLI0zdrwUHcP2ynIZ6YP700ldU9suFWO5MiHxAn8_iE54I_nA52tHqc9zLo_Fba9jDdCt0E8ZJSAY7tJXt0pM1JjQ-Yit4J0O9tIbPlsPrAQbbLk-zegWGXaCnqBnC6b2dntDgc0U4llEsU-_uQIYW" />
+                        Python
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="AWS" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_6-nEXC13cuyz3F20TOg1BB-7Ub8xatvumsII2boeit_gN83ZC-iP922kUJW_YDx-Xph7Jb_YaAZznf2hb8_HGpMAbfdMQJYO38eZbds5s-wY4x7D5wj8GyKCkIuZ5OAFYycaMkheiyTG9PqOM7Z7_VidoY7kUjaz96HzqeCDmary1yimGQv_iPHAuLEfFWqPgh8ys5dVUpGPSPdpxT3LWfhZ4N6Sar_QXDg84Xx_AJro-XhwoB8mZKeOWJ5CbiOHBB3jIYDQVvbm" />
+                        AWS
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Flutter" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvUm0IwUGZEXE6n6n6UsEHIP8vp8wTbUaDM4kPbuokxF1Oj5lImbWCv-Rp_pCUZZVkxHe2-nJxysWYpR87UYWzjfL_BSW6kabxVWgLRovUZCeeXQjvLRgqnn9zIgTh7gOOy2JnCUIBSTPBOJdD-1AdHoZUdNIomqlTE43SZdCMS57e_tx2iWwXIcoN3cXXYQDrCvpoUloLEG0w7IK2K1UP32Ed4imQKR4qOP7EXCtggv7s0tkq-8Ed3C2SjzsuaWoc2TuS-NXKOYgG" />
+                        Flutter
+                    </div>
+                    <div
+                        class="text-on-primary/40 font-bold text-2xl uppercase tracking-tighter flex items-center gap-4">
+                        <img alt="Postgre" class="w-10 h-10 grayscale brightness-200"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6tWek75GfIeiNhAf5BAWcHQalq-uv4ixORLghgWfRm_ZZSMEHiigDQzlMMj2tSm0jCrhbeX3DDH8m9AvmoVUuhR-ZfyZAKCB3VD9PR7KUzrKoy8q4knoByHFjEZaSsqH-bfubI02VrzZCVTr0TflTFjGjAZuq4_mdAfaxdTJdk_rFfm9kFw1dZbIVAfMvmUPZZZoAVDSO5L7bCj5oFComxrcJVGrHC0oGTFpsJ0BxegdC4ME3rWB0-LOpccBDFQxiYzoS5FAkUgWZ" />
+                        PostgreSQL
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Working Process -->
+        <section class="bg-[#F4F7FC] py-section-padding">
+            <div class="max-w-container-max mx-auto px-margin-desktop">
+                <div class="text-center mb-stack-lg">
+                    <h2 class="font-section-h2 text-section-h2 text-primary-container">Our Seamless Process</h2>
+                    <p class="text-on-surface-variant max-w-2xl mx-auto mt-4">Transparent and efficient development
+                        lifecycle designed for project success.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter relative">
+                    <!-- Connector line -->
+                    <div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-secondary/10 -translate-y-12">
+                    </div>
+                    <!-- Steps -->
+                    <div class="relative text-center space-y-6 z-10">
+                        <div
+                            class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto shadow-lg border-4 border-secondary/20">
+                            <span class="font-bold text-secondary">01</span>
+                        </div>
+                        <h4 class="font-headline-md text-headline-md text-primary-container">Requirement</h4>
+                        <p class="text-body-md text-on-surface-variant">In-depth discovery to understand your goals.</p>
+                    </div>
+                    <div class="relative text-center space-y-6 z-10">
+                        <div
+                            class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto shadow-lg border-4 border-secondary/20">
+                            <span class="font-bold text-secondary">02</span>
+                        </div>
+                        <h4 class="font-headline-md text-headline-md text-primary-container">Design</h4>
+                        <p class="text-body-md text-on-surface-variant">User-focused UX/UI blueprint creation.</p>
+                    </div>
+                    <div class="relative text-center space-y-6 z-10">
+                        <div
+                            class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto shadow-lg border-4 border-secondary/20">
+                            <span class="font-bold text-secondary">03</span>
+                        </div>
+                        <h4 class="font-headline-md text-headline-md text-primary-container">Prototype</h4>
+                        <p class="text-body-md text-on-surface-variant">Interactive models for feedback and testing.</p>
+                    </div>
+                    <div class="relative text-center space-y-6 z-10">
+                        <div
+                            class="w-16 h-16 bg-white rounded-full flex items-center justify-center mx-auto shadow-lg border-4 border-secondary/20">
+                            <span class="font-bold text-secondary">04</span>
+                        </div>
+                        <h4 class="font-headline-md text-headline-md text-primary-container">Development</h4>
+                        <p class="text-body-md text-on-surface-variant">Agile coding and quality-assured deployment.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- CTA Banner -->
+        <section class="py-20">
+            <div class="max-w-container-max mx-auto px-margin-desktop">
+                <div
+                    class="bg-gradient-to-r from-primary-container to-secondary rounded-3xl p-12 md:p-20 text-center relative overflow-hidden shadow-2xl">
+                    <div class="absolute inset-0 particle-bg opacity-10"></div>
+                    <div class="relative z-10 space-y-8">
+                        <h2 class="font-section-h2 text-section-h2 text-white">Ready to Start Your Digital Journey?</h2>
+                        <p class="text-on-primary-container text-body-lg max-w-3xl mx-auto">
+                            Let's build something extraordinary together. Our team is ready to bring your vision to life
+                            with precision and scale.
+                        </p>
+                        <button
+                            class="bg-on-tertiary-container text-white px-10 py-5 rounded-lg font-button-text text-button-text hover:bg-white hover:text-primary-container transition-all scale-100 hover:scale-105 duration-300">
+                            Get A Quote Today
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-primary-container dark:bg-primary-container text-on-primary-container">
+        <div
+            class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-desktop py-section-padding max-w-container-max mx-auto">
+            <div class="space-y-6">
+                <div class="font-headline-md text-headline-md font-bold text-secondary-container">Bhavin Technolabs
+                </div>
+                <p class="text-body-md">Empowering businesses through digital excellence and innovative technical
+                    solutions since 2019.</p>
+            </div>
+            <div class="space-y-6">
+                <h4 class="font-label-caps text-label-caps text-white">Useful Links</h4>
+                <nav class="flex flex-col gap-4">
+                    <a class="text-on-primary-container/80 hover:text-on-tertiary-container transition-colors"
+                        href="#">Career</a>
+                    <a class="text-on-primary-container/80 hover:text-on-tertiary-container transition-colors"
+                        href="#">Privacy Policy</a>
+                    <a class="text-on-primary-container/80 hover:text-on-tertiary-container transition-colors"
+                        href="#">Terms &amp; Conditions</a>
+                </nav>
+            </div>
+            <div class="space-y-6">
+                <h4 class="font-label-caps text-label-caps text-white">Services</h4>
+                <nav class="flex flex-col gap-4">
+                    <a class="text-on-primary-container/80 hover:text-on-tertiary-container transition-colors"
+                        href="#">Web Development</a>
+                    <a class="text-on-primary-container/80 hover:text-on-tertiary-container transition-colors"
+                        href="#">Mobile Apps</a>
+                    <a class="text-on-primary-container/80 hover:text-on-tertiary-container transition-colors"
+                        href="#">UI/UX Design</a>
+                </nav>
+            </div>
+            <div class="space-y-6">
+                <h4 class="font-label-caps text-label-caps text-white">Newsletter</h4>
+                <p class="text-xs">Stay updated with our latest insights and tech trends.</p>
+                <div class="flex gap-2">
+                    <input
+                        class="bg-white/10 border-white/20 rounded-lg px-4 py-2 w-full focus:ring-secondary focus:border-secondary text-white text-sm"
+                        placeholder="Email" type="email" />
+                    <button class="bg-secondary p-2 rounded-lg text-white">
+                        <span class="material-symbols-outlined">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-white/5 py-8 text-center text-xs opacity-60">
+            © 2024 Bhavin Technolabs. All rights reserved.
+        </div>
+    </footer>
+    <script>
+        // Typing Effect
+        const textElement = document.getElementById('typing-text');
+        const phrases = ['Web Solutions', 'Mobile Innovation', 'Custom Software', 'Cloud Architectures'];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function type() {
+            const currentPhrase = phrases[phraseIndex];
+            let typingSpeed = 150;
+
+            if (!isDeleting) {
+                textElement.textContent = currentPhrase.substring(0, charIndex + 1);
+                charIndex++;
+                if (charIndex === currentPhrase.length) {
+                    isDeleting = true;
+                    typingSpeed = 2000;
+                }
+            } else {
+                textElement.textContent = currentPhrase.substring(0, charIndex - 1);
+                charIndex--;
+                typingSpeed = 50;
+                if (charIndex === 0) {
+                    isDeleting = false;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    typingSpeed = 500;
+                }
+            }
+
+            setTimeout(type, typingSpeed);
+        }
+
+        window.onload = type;
+
+        // Interaction scale logic
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => btn.classList.add('scale-95'));
+            btn.addEventListener('mouseup', () => btn.classList.remove('scale-95'));
+            btn.addEventListener('mouseleave', () => btn.classList.remove('scale-95'));
+        });
+    </script>
+</body>
+
+</html>
